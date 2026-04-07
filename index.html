@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Martin's Soundboard</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#16a34a">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Music icon for empty state/background -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>MARTIN'S <span>Soundboard</span></h1>
+            <div class="header-actions">
+                <div class="tag-filter-container">
+                    <button id="tagFilterBtn" class="btn secondary">Tag: All ▾</button>
+                    <div id="tagDropdown" class="dropdown-menu hidden">
+                        <button class="dropdown-item active" data-tag="all">All</button>
+                        <!-- Dynamic tags here -->
+                    </div>
+                </div>
+                <button id="stopSoundsBtn" class="btn danger">🛑 Stop All</button>
+                <button id="editImageBtn" class="btn secondary">Add Picture</button>
+                <button id="editToggleBtn" class="btn secondary">Edit Mode</button>
+                <button id="addSoundBtn" class="btn primary">+ Add Sound</button>
+            </div>
+        </header>
+
+        <main>
+            <div id="soundGrid" class="sound-grid">
+                <!-- Sound buttons will be injected here by app.js -->
+            </div>
+            
+            <div id="emptyState" class="empty-state hidden">
+                <div class="empty-icon">🎵</div>
+                <h2>Your board is empty</h2>
+                <p>Click "+ Add Sound" to get started.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Hidden file input for selecting audio files -->
+    <input type="file" id="audioFileInput" accept="audio/mpeg, audio/wav, audio/ogg" class="hidden">
+
+    <!-- Modal for naming the new sound -->
+    <div id="nameModal" class="modal-overlay hidden">
+        <div class="modal">
+            <h2>Name your sound</h2>
+            <p>Give your new sound snippet a catchy name.</p>
+            <input type="text" id="soundNameInput" placeholder="e.g., Ba Dum Tss" autocomplete="off" maxlength="30">
+            <input type="text" id="soundTagInput" placeholder="Tag (optional)" autocomplete="off" maxlength="30" list="tagSuggestions">
+            <datalist id="tagSuggestions">
+                <!-- dynamic tags here -->
+            </datalist>
+            <div class="modal-actions">
+                <button id="cancelModalBtn" class="btn secondary">Cancel</button>
+                <button id="saveSoundBtn" class="btn primary">Save Sound</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').then(registration => {
+                    console.log('ServiceWorker registration successful with scope: ', registration.scope);
+                }, err => {
+                    console.log('ServiceWorker registration failed: ', err);
+                });
+            });
+        }
+    </script>
+</body>
+</html>
